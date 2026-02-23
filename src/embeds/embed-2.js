@@ -12,8 +12,24 @@ function derange(arr) {
 }
 
 function setBubbleText($bubble, html) {
-    $bubble.find('.speech-text').fadeTo(150, 0, function() {
-        $(this).html(html).fadeTo(250, 1);
+    const $text = $bubble.find('.speech-text');
+    $text.fadeTo(250, 0, function() {
+        const startHeight = $bubble.height();
+        $(this).html(html);
+        const endHeight = $bubble.height();
+
+        if (startHeight !== endHeight) {
+            $bubble.css('height', startHeight);
+            $bubble[0].offsetHeight; // force reflow
+            $bubble.css('height', endHeight);
+            $bubble.off('transitionend.height').on('transitionend.height', function(e) {
+                if (e.originalEvent.propertyName === 'height') {
+                    $bubble.css('height', '').off('transitionend.height');
+                }
+            });
+        }
+
+        $(this).fadeTo(400, 1);
     });
 }
 
@@ -30,11 +46,25 @@ export function init() {
     const $btnYes = $('<button class="speech-btn speech-btn-yes">Yes!</button>');
     const $btnNo = $('<button class="speech-btn speech-btn-no">No thanks</button>');
     $bubble.find('.speech-actions').append($btnYes, $btnNo);
-    $container.append($bubble);
+    let $list = null;
 
-    $btnNo.on('click', () => {
-        $container.addClass('dismissed');
-    });
+    $container.append($bubble);
+    setTimeout(() => $bubble.addClass('visible'), 1500);
+
+    function exitBubble(delay = 0) {
+        setTimeout(() => {
+            if ($list) $list.fadeOut(500);
+            $bubble.addClass('exit');
+            $bubble.on('transitionend.exit', function(e) {
+                if (e.target === $bubble[0] && e.originalEvent.propertyName === 'transform') {
+                    $bubble.off('transitionend.exit');
+                    $container.addClass('dismissed');
+                }
+            });
+        }, delay);
+    }
+
+    $btnNo.on('click', () => exitBubble());
 
     $btnYes.on('click', () => {
         $bubble.find('.speech-actions').fadeOut(200);
@@ -43,7 +73,7 @@ export function init() {
     });
 
     function startGame() {
-        const $list = $('<div class="game-list"></div>').hide();
+        $list = $('<div class="game-list"></div>').hide();
         $container.append($list);
 
         const correctOrder = [...ludography].sort((a, b) => b.year - a.year);
@@ -61,7 +91,7 @@ export function init() {
             $list.append($item);
         });
 
-        $list.delay(200).fadeIn(300);
+        $list.delay(300).fadeIn(500);
 
         let solved = false;
 
@@ -78,6 +108,7 @@ export function init() {
             if (allCorrect) {
                 solved = true;
                 setBubbleText($bubble, 'Nice work — you nailed it!');
+                exitBubble(5000);
             }
         }
 
