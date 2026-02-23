@@ -1,25 +1,4 @@
 body {
   background-color: transparent;
 }
-body #test-element {
-  width: 70px;
-  height: 70px;
-  background-color: orange;
-  border-radius: 50%;
-  transition: background-color 0.1s ease;
-  position: fixed;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-}
-body #test-element.returning {
-  transition: left 0.6s ease, top 0.6s ease, background-color 0.1s ease;
-}
-body #test-element.clicked {
-  background-color: green;
-}
-body #test-element.space-pressed {
-  background-color: yellow;
-}
 /*# sourceMappingURL=index.css.map */

@@ -1,0 +1,157 @@
+@font-face {
+  font-family: 'Press Start 2P';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/pressstart2p/v16/e3t4euO8T-267oIAQAu6jDQyK0nS.ttf) format('truetype');
+}
+#embed-2 {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 16px;
+  box-sizing: border-box;
+  font-family: 'Press Start 2P', monospace;
+}
+#embed-2.dismissed {
+  display: none;
+}
+#embed-2 .speech-bubble {
+  position: relative;
+  background: white;
+  border: 3px solid black;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 30px;
+  text-align: center;
+}
+#embed-2 .speech-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -14px;
+  left: 24px;
+  width: 0;
+  height: 0;
+  border-left: 0;
+  border-right: 20px solid transparent;
+  border-top: 14px solid black;
+}
+#embed-2 .speech-bubble::before {
+  content: '';
+  position: absolute;
+  bottom: -9px;
+  left: 27px;
+  width: 0;
+  height: 0;
+  border-left: 0;
+  border-right: 15px solid transparent;
+  border-top: 10px solid white;
+  z-index: 1;
+}
+#embed-2 .speech-bubble .speech-text {
+  color: black;
+  font-size: 12px;
+  line-height: 2;
+  margin: 0;
+}
+#embed-2 .speech-bubble .speech-text em {
+  font-style: normal;
+  color: #ff0656;
+  text-shadow: 1px 1px 0 rgba(255, 6, 86, 0.3);
+}
+#embed-2 .speech-bubble .speech-actions {
+  margin-top: 14px;
+}
+#embed-2 .speech-bubble .speech-btn {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 11px;
+  padding: 10px 20px;
+  min-width: 160px;
+  margin: 4px 10px;
+  border: 2px solid;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+#embed-2 .speech-bubble .speech-btn:active {
+  transform: scale(0.96);
+}
+#embed-2 .speech-bubble .speech-btn.speech-btn-yes {
+  background: #0a6e2e;
+  border-color: #10b44b;
+  color: #fff;
+}
+#embed-2 .speech-bubble .speech-btn.speech-btn-yes:hover {
+  background: #0d933e;
+}
+#embed-2 .speech-bubble .speech-btn.speech-btn-no {
+  background: #555;
+  border-color: #888;
+  color: white;
+}
+#embed-2 .speech-bubble .speech-btn.speech-btn-no:hover {
+  background: #666;
+}
+#embed-2 .game-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-left: 48px;
+  padding-right: 16px;
+}
+#embed-2 .game-item {
+  cursor: grab;
+  user-select: none;
+}
+#embed-2 .game-item:active {
+  cursor: grabbing;
+}
+#embed-2 .game-item .game-item-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  background: #000;
+  border: 2px solid #333;
+  color: #ffff47;
+  font-size: 12px;
+  line-height: 1.5;
+  transition: transform 0.15s ease, background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.15s ease;
+}
+#embed-2 .game-item.dragging .game-item-inner {
+  opacity: 0.3;
+  transform: scale(0.95);
+  border-style: dashed;
+}
+#embed-2 .game-item.chosen .game-item-inner {
+  border-color: #ffff47;
+  box-shadow: 0 0 12px rgba(255, 255, 71, 0.5);
+  transform: scale(1.03);
+}
+#embed-2 .game-item .game-year {
+  color: #ffff47;
+  font-size: 10px;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  white-space: nowrap;
+  margin-left: 12px;
+}
+#embed-2 .game-item.correct .game-item-inner {
+  background: #0a6e2e;
+  border-color: #10b44b;
+  color: #fff;
+}
+#embed-2.solved .game-year {
+  opacity: 1;
+}
+.game-item.drag-ghost {
+  transition: none !important;
+  font-family: 'Press Start 2P', monospace;
+}
+.game-item.drag-ghost .game-item-inner {
+  transform: rotate(-1.5deg) scale(1.05);
+  border: 2px solid #ffff47;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), 0 0 16px rgba(255, 255, 71, 0.4);
+  transition: none;
+}
+/*# sourceMappingURL=embed-2.css.map */

@@ -1,0 +1,22 @@
+#embed-1 {
+  width: 70px;
+  height: 70px;
+  background-color: purple;
+  border-radius: 50%;
+  transition: background-color 0.1s ease;
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+#embed-1.returning {
+  transition: left 0.6s ease, top 0.6s ease, background-color 0.1s ease;
+}
+#embed-1.clicked {
+  background-color: green;
+}
+#embed-1.space-pressed {
+  background-color: yellow;
+}
+/*# sourceMappingURL=embed-1.css.map */
