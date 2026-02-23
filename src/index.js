@@ -3,14 +3,31 @@ import './index.less';
 $(document).ready(() => {
     const $el = $('#test-element');
 
+    const RADIUS = 35;
+
+    function isBumpingEdge(x, y) {
+        return x - RADIUS <= 0 ||
+               y - RADIUS <= 0 ||
+               x + RADIUS >= window.innerWidth ||
+               y + RADIUS >= window.innerHeight;
+    }
+
+    function returnToCenter() {
+        $el.addClass('returning');
+        $el.css({ left: '50%', top: '50%' });
+    }
+
     $(document).on('mousemove', function(event) {
-        $el.removeClass('returning');
-        $el.css({ left: event.clientX, top: event.clientY });
+        if (isBumpingEdge(event.clientX, event.clientY)) {
+            returnToCenter();
+        } else {
+            $el.removeClass('returning');
+            $el.css({ left: event.clientX, top: event.clientY });
+        }
     });
 
     $(document).on('mouseleave', function() {
-        $el.addClass('returning');
-        $el.css({ left: '50%', top: '50%' });
+        returnToCenter();
     });
 
     $(document).on('mousedown', function() {

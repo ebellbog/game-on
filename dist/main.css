@@ -4,7 +4,7 @@ body {
 body #test-element {
   width: 70px;
   height: 70px;
-  background-color: purple;
+  background-color: orange;
   border-radius: 50%;
   transition: background-color 0.1s ease;
   position: fixed;
