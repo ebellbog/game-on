@@ -4,11 +4,12 @@ body {
     background-color: transparent;
 
     #test-element {
-        width: 100px;
-        height: 100px;
+        width: 70px;
+        height: 70px;
 
-        background-color: red;
+        background-color: purple;
         border-radius: 50%;
+        transition: background-color 0.1s ease;
 
         position: fixed;
         left: 50%;
@@ -18,7 +19,15 @@ body {
         pointer-events: none;
 
         &.returning {
-            transition: left 0.6s ease, top 0.6s ease;
+            transition: left 0.6s ease, top 0.6s ease, background-color 0.1s ease;
+        }
+
+        &.clicked {
+            background-color: green;
+        }
+
+        &.space-pressed {
+            background-color: yellow;
         }
     }
 }

@@ -12,4 +12,16 @@ $(document).ready(() => {
         $el.addClass('returning');
         $el.css({ left: '50%', top: '50%' });
     });
+
+    $(document).on('mousedown', function() {
+        $el.addClass('clicked');
+    }).on('mouseup', function() {
+        $el.removeClass('clicked');
+    });
+
+    $(document).on('keydown', function(event) {
+        if (event.code === 'Space') $el.addClass('space-pressed');
+    }).on('keyup', function(event) {
+        if (event.code === 'Space') $el.removeClass('space-pressed');
+    });
 });
