@@ -1,0 +1,18 @@
+body {
+  background-color: transparent;
+}
+body #test-element {
+  width: 100px;
+  height: 100px;
+  background-color: red;
+  border-radius: 50%;
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+body #test-element.returning {
+  transition: left 0.6s ease, top 0.6s ease;
+}
+/*# sourceMappingURL=index.css.map */
