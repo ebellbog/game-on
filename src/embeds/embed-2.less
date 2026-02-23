@@ -1,0 +1,186 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+@retro-item-bg: #000;
+@retro-item-border: #333;
+@retro-text: #ffff47;
+@retro-accent: #ffff47;
+@retro-solved-bg: #0a6e2e;
+@retro-year: #ffff47;
+@bubble-bg: white;
+@bubble-border: black;
+@bubble-text: black;
+@bubble-accent: #ff0656;
+
+#embed-2 {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 16px;
+    box-sizing: border-box;
+    font-family: 'Press Start 2P', monospace;
+
+    &.dismissed {
+        display: none;
+    }
+
+    .speech-bubble {
+        position: relative;
+        background: @bubble-bg;
+        border: 3px solid @bubble-border;
+        border-radius: 12px;
+        padding: 24px;
+        margin-bottom: 30px;
+        text-align: center;
+
+        &::after {
+            content: '';
+            position: absolute;
+            bottom: -14px;
+            left: 24px;
+            width: 0;
+            height: 0;
+            border-left: 0;
+            border-right: 20px solid transparent;
+            border-top: 14px solid @bubble-border;
+        }
+
+        &::before {
+            content: '';
+            position: absolute;
+            bottom: -9px;
+            left: 27px;
+            width: 0;
+            height: 0;
+            border-left: 0;
+            border-right: 15px solid transparent;
+            border-top: 10px solid @bubble-bg;
+            z-index: 1;
+        }
+
+        .speech-text {
+            color: @bubble-text;
+            font-size: 12px;
+            line-height: 2;
+            margin: 0;
+
+            em {
+                font-style: normal;
+                color: @bubble-accent;
+                text-shadow: 1px 1px 0 fade(@bubble-accent, 30%);
+            }
+        }
+        
+        .speech-actions {
+            margin-top: 14px;
+        }
+
+        .speech-btn {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 11px;
+            padding: 10px 20px;
+            min-width: 160px;
+            margin: 4px 10px;
+            border: 2px solid;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.15s ease, transform 0.1s ease;
+
+            &:active {
+                transform: scale(0.96);
+            }
+
+            &.speech-btn-yes {
+                background: @retro-solved-bg;
+                border-color: lighten(@retro-solved-bg, 15%);
+                color: #fff;
+
+                &:hover {
+                    background: lighten(@retro-solved-bg, 8%);
+                }
+            }
+
+            &.speech-btn-no {
+                background: #555;
+                border-color: #888;
+                color: white;
+
+                &:hover {
+                    background: #666;
+                }
+            }
+        }
+    }
+
+    .game-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding-left: 48px;
+        padding-right: 16px;
+    }
+
+    .game-item {
+        cursor: grab;
+        user-select: none;
+
+        &:active {
+            cursor: grabbing;
+        }
+
+        .game-item-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 16px;
+            background: @retro-item-bg;
+            border: 2px solid @retro-item-border;
+            color: @retro-text;
+            font-size: 12px;
+            line-height: 1.5;
+            transition: transform 0.15s ease, background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.15s ease;
+        }
+
+        &.dragging .game-item-inner {
+            opacity: 0.3;
+            transform: scale(0.95);
+            border-style: dashed;
+        }
+
+        &.chosen .game-item-inner {
+            border-color: @retro-accent;
+            box-shadow: 0 0 12px fade(@retro-accent, 50%);
+            transform: scale(1.03);
+        }
+
+        .game-year {
+            color: @retro-year;
+            font-size: 10px;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            white-space: nowrap;
+            margin-left: 12px;
+        }
+    }
+
+    .game-item.correct .game-item-inner {
+        background: @retro-solved-bg;
+        border-color: lighten(@retro-solved-bg, 15%);
+        color: #fff;
+    }
+
+    &.solved .game-year {
+        opacity: 1;
+    }
+}
+
+.game-item.drag-ghost {
+    transition: none !important;
+    font-family: 'Press Start 2P', monospace;
+
+    .game-item-inner {
+        transform: rotate(-1.5deg) scale(1.05);
+        border: 2px solid @retro-accent;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), 0 0 16px fade(@retro-accent, 40%);
+        transition: none;
+    }
+}
