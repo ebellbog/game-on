@@ -18,7 +18,7 @@
     padding: 16px;
     box-sizing: border-box;
     font-family: 'Press Start 2P', monospace;
-    filter: drop-shadow(2px 4px 4px #0007);
+    filter: drop-shadow(2px 4px 4px #0006);
 
     &.dismissed {
         display: none;
@@ -165,6 +165,19 @@
             border-color: @retro-accent;
             box-shadow: 0 0 12px fade(@retro-accent, 50%);
             transform: scale(1.03);
+        }
+
+        .game-title {
+            display: flex;
+            align-items: center;
+        }
+
+        .game-icon {
+            flex-shrink: 0;
+            margin-right: 10px;
+            margin-top: -8px;
+            font-size: 18px;
+            image-rendering: auto;
         }
 
         .game-year {

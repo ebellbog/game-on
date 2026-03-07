@@ -83,7 +83,7 @@ export function init() {
             const $item = $(`
                 <div class="game-item" data-year="${game.year}">
                     <div class="game-item-inner">
-                        <span class="game-title">${game.name}</span>
+                        <span class="game-title"><span class="game-icon">${game.icon}</span><span class="game-name">${game.name}</span></span>
                         <span class="game-year">${game.year}</span>
                     </div>
                 </div>
